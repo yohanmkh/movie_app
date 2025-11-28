@@ -11,6 +11,8 @@ class MovieProvider extends ChangeNotifier {
   List<Movie> topRated = [];
   List<Movie> watchlist = [];
   List<Movie> favorites = [];
+  String? error;
+  bool isLoading = false;
 
   Future<void> initAll() async {
     await loadRemote();
@@ -18,8 +20,19 @@ class MovieProvider extends ChangeNotifier {
   }
 
   Future<void> loadRemote() async {
-    recent = await api.fetchMovies('now_playing');
-    topRated = await api.fetchMovies('top_rated');
+    isLoading = true;
+    error = null;
+    notifyListeners();
+    
+    try {
+      recent = await api.fetchMovies('now_playing');
+      topRated = await api.fetchMovies('top_rated');
+    } catch (e) {
+      error = e.toString();
+      debugPrint('Error loading movies: $e');
+    }
+    
+    isLoading = false;
     notifyListeners();
   }
 
