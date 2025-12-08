@@ -9,7 +9,7 @@ class WatchlistScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Watchlist')),
+   
       body: Consumer<MovieProvider>(
         builder: (_, prov, __) {
           final list = prov.watchlist;

@@ -9,7 +9,7 @@ import 'package:movie_app/providers/movie_provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // --- FIX: Always load from the 'assets' folder ---
+  // Load from the 'assets' folder
   const String fileName = 'assets/.env';
 
   try {
@@ -22,14 +22,14 @@ Future<void> main() async {
 }
 
 class MovieApp extends StatelessWidget {
-  // ... (rest of your MovieApp class)
+  
   const MovieApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Wrap your MaterialApp with the provider
+    
     return ChangeNotifierProvider(
-      create: (context) => MovieProvider(), // Creates an instance of your provider
+      create: (context) => MovieProvider(), 
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Movie App',

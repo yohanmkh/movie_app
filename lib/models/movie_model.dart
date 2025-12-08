@@ -18,7 +18,7 @@ class Movie {
   });
 
   factory Movie.fromJson(Map<String, dynamic> json) {
-    // genres may be list of ids on some endpoints; keep simple for now
+    //  list of ids on some endpoints
     String genres = '';
     if (json['genre_ids'] != null) genres = (json['genre_ids'] as List).join(',');
     if (json['genres'] != null) {
